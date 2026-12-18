@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<title>Қазақша сторителлинг — Оқу және шығармашылық платформасы</title>
+<style>
+:root{
+  --ink:#26334a;
+  --muted:#6d7691;
+  --purple:#7157c8;
+  --purple2:#8b75df;
+  --pink:#ffb8c8;
+  --yellow:#ffd978;
+  --mint:#b9eadb;
+  --paper:#fffdf9;
+  --line:#e6e0f5;
+  --shadow:0 16px 42px rgba(13, 9, 36, 0.34);
+  --gold:#ffc857;
+  --gold-d:#d99a1f;
+  --coral:#ff8c9b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Nunito,"Segoe UI",Arial,sans-serif;font-weight:600;
+  color:var(--ink);
+  background-color:#150f3a;
+  background-image:
+    radial-gradient(ellipse at 50% -10%,rgba(139,117,223,.55),transparent 55%),
+    radial-gradient(ellipse at 92% 30%,rgba(124,196,255,.22),transparent 45%),
+    radial-gradient(ellipse at 4% 70%,rgba(255,122,138,.16),transparent 45%),
+    linear-gradient(180deg,#171244 0%,#2a1f6b 55%,#1a1650 100%);
+  background-size:100% 100%;background-position:0 0;background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 90px 80px,#ffe9a3,transparent),
+    radial-gradient(2px 2px at 160px 20px,#cfe6ff,transparent),
+    radial-gradient(1.5px 1.5px at 60px 140px,#fff,transparent),
+    radial-gradient(2.5px 2.5px at 130px 120px,#fff,transparent);
+  background-size:200px 180px;animation:twinkle 5s ease-in-out infinite alternate;
+}
+.shell{position:relative;z-index:1;max-width:1180px;margin:auto;padding:24px}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.2) rotate(-20deg)}60%{opacity:1;transform:scale(1.15) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.2px;color:#ffffff}
+.logo{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,#ffe08f,#ff9aa8);color:#4b3b21;
+  display:grid;place-items:center;font-size:25px;box-shadow:0 4px 0 #d6ad4d;
+}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{
+  background:rgba(255,255,255,0.95);border:1px solid var(--line);padding:8px 13px;
+  border-radius:99px;color:var(--purple);font-size:12.5px;font-weight:800;
+}
+.mode-pill{
+  padding:8px 13px;border-radius:99px;font-size:12px;font-weight:800;
+  border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.14);
+  color:#f5f1ff;backdrop-filter:blur(8px);
+}
+.mode-pill.live{background:#dcf7eb;border-color:#a8e5ca;color:#1b6e4e}
+.mode-pill.sync{background:#e3f3ff;border-color:#b2dcff;color:#145382}
+
+.role-switch{
+  display:inline-flex;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);
+  border-radius:15px;padding:4px;gap:4px;backdrop-filter:blur(8px);
+}
+.role-btn{
+  padding:9px 15px;border-radius:11px;font-weight:800;font-size:13px;
+  background:transparent;color:#efeaff;transition:.15s;
+}
+.role-btn.active{background:var(--yellow);color:#4b3b21;box-shadow:0 3px 0 #d6ad4d}
+
+.hero{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:10px;
+  padding:38px 42px;min-height:340px;border-radius:38px;border:3px solid rgba(255,255,255,.35);
+  background:linear-gradient(120deg,rgba(58,38,140,.8),rgba(104,74,204,.6));
+  color:white;box-shadow:0 10px 0 rgba(10,6,40,.45),var(--shadow);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 76% 42%,rgba(255,222,140,0.26),transparent 42%);
+  pointer-events:none;
+}
+.hero .hero-text{position:relative;z-index:2}
+.hero h1{
+  font-weight:900;font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.5px;
+  margin:0 0 10px;text-shadow:0 4px 0 #4a2fb3,0 12px 26px rgba(0,0,0,.35);
+  animation:rise .7s cubic-bezier(.2,.9,.3,1.2) backwards;
+}
+.hero .hero-text p{font-size:17px;line-height:1.6;max-width:520px;color:#f3eeff;margin:0 0 20px;animation:rise .7s .15s backwards}
+.primary{
+  position:relative;
+  background:linear-gradient(180deg,#ffe08f,#ffc857);color:#4b3b21;padding:12px 19px;
+  border-radius:18px;font-weight:900;box-shadow:0 6px 0 var(--gold-d);
+  transition:transform .12s ease;
+}
+.hero .primary{font-size:17px;padding:15px 28px;animation:rise .7s .3s backwards}
+.primary:hover{transform:translateY(-1px)}
+.primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-d)}
+.primary:disabled{opacity:.65;cursor:not-allowed}
+
+.stage{position:relative;height:300px;display:grid;place-items:center}
+.stage .moon{position:absolute;top:4px;right:14%;width:60px;height:60px;border-radius:50%;box-shadow:14px 8px 0 0 #ffeaa6;filter:drop-shadow(0 0 16px rgba(255,234,166,.75))}
+.stage .book{position:absolute;bottom:0;font-size:150px;line-height:1;filter:drop-shadow(0 0 30px rgba(255,214,120,.65))}
+.stage .mascot{position:relative;font-size:96px;margin-bottom:64px;filter:drop-shadow(0 12px 12px rgba(10,6,40,.5));animation:bob 3.2s ease-in-out infinite,popIn .8s .35s backwards}
+.orbit{position:absolute;font-size:44px;filter:drop-shadow(0 6px 6px rgba(10,6,40,.45));animation:bob 4s ease-in-out infinite,popIn .6s backwards;animation-delay:calc(var(--d)*-.8s),calc(.5s + var(--d)*.12s)}
+
+.progress{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.step{
+  flex:1;min-width:105px;padding:11px 14px;border-radius:99px;text-align:center;
+  border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#e9e2ff;font-size:12px;font-weight:800;
+}
+.step::before{content:"☆ "}
+.step.active{background:var(--gold);color:#4b3b21;border-color:#fff;box-shadow:0 4px 0 var(--gold-d)}
+.step.active::before{content:"✨ "}
+.step.done{background:#6ee7c8;color:#0f4d3c;border-color:#fff}
+.step.done::before{content:"⭐ "}
+
+.layout{display:grid;grid-template-columns:1.45fr .75fr;gap:20px;align-items:start}
+.panel{
+  background:rgba(255,255,255,0.96);border:3px solid #fff;
+  border-radius:30px;padding:24px;box-shadow:0 8px 0 rgba(10,6,40,.35),0 24px 40px rgba(10,6,40,.3);
+}
+.panel h2{margin:0 0 6px;font-weight:900;font-size:26px}
+.sub{color:var(--muted);margin:0 0 18px;line-height:1.5;font-size:14px}
+.section{margin-bottom:22px}
+.section h3{font-weight:900;font-size:17px;margin:0 0 11px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.choice{
+  position:relative;border:3px solid transparent;border-radius:22px;
+  background:var(--tint,#f4f0ff);padding:14px 6px 12px;text-align:center;color:var(--ink);
+  box-shadow:0 4px 0 rgba(60,40,120,.15);transition:.15s;
+}
+.choice:nth-child(4n+1){--tint:#ffe6ec}.choice:nth-child(4n+2){--tint:#e0f5ff}
+.choice:nth-child(4n+3){--tint:#e3f9ee}.choice:nth-child(4n){--tint:#fff1cf}
+.choice:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.choice.selected{border-color:var(--purple);box-shadow:0 0 0 4px rgba(113,87,200,.25),0 4px 0 var(--purple);animation:pop .4s}
+.choice.selected:after{content:"✓";position:absolute;top:-9px;right:-7px;width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;border:2px solid #fff}
+.emoji{font-size:44px;display:block;margin-bottom:5px}
+.choice strong{font-size:12.5px;line-height:1.25;display:block}
+
+.student-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.field{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 13px;background:#fff;color:var(--ink);outline:none;
+}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7157c818}
+textarea.field{
+  min-height:112px;line-height:28px;padding:5px 14px;font-size:16px;
+  border:2px solid #efe6ff;border-radius:14px;resize:vertical;
+  background-color:#fffdf8;background-attachment:local;
+  background-image:repeating-linear-gradient(transparent,transparent 27px,#e5daf9 27px,#e5daf9 28px);
+}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.secondary{background:#f0ecff;color:var(--purple);padding:11px 14px;border:2px solid #d9cdff;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #cdbfff}
+.secondary:hover{background:#e7e1ff}
+.secondary:active{transform:translateY(3px);box-shadow:0 1px 0 #cdbfff}
+.soft{background:#f7f5fb;color:#5d5474;padding:11px 14px;border-radius:12px;font-weight:800}
+.danger-soft{background:#fff0f3;color:#b42346;padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.story-steps{display:grid;gap:12px}
+.story-card{border:3px solid #efe8ff;border-radius:22px;padding:14px;background:#fffdf8}
+.story-card label{display:flex;align-items:center;gap:8px;font-weight:900;margin-bottom:8px}
+.num{
+  width:26px;height:26px;border-radius:9px;background:var(--gold);
+  color:#4b3b21;display:grid;place-items:center;font-size:13px;font-weight:900;
+}
+
+.ai{
+  background:linear-gradient(160deg,#f6f1ff,#e8fbf3);
+  border:3px solid #fff;border-radius:28px;padding:18px;box-shadow:var(--shadow);
+}
+.ai-head{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:10px}
+.bot{
+  width:52px;height:52px;background:#fff;border-radius:50%;
+  display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 4px #ffe08f;
+}
+.ai p{font-size:14px;line-height:1.55;margin:0 0 12px}
+.hint{
+  background:#fff;border-radius:18px 18px 18px 4px;padding:12px;font-size:14.5px;
+  line-height:1.55;color:#3d3554;border:2px solid #e3d9ff;white-space:pre-line;
+}
+.guard-note{
+  margin-top:10px;padding:9px 11px;border-radius:11px;
+  background:#fff8e6;border:1px solid #f4df9e;color:#6b5219;font-size:12px;line-height:1.45;
+}
+.ask-box{margin-top:12px;display:grid;gap:8px}
+
+.saved-list{display:grid;gap:10px;margin-top:10px}
+.saved-item{
+  border:1px solid var(--line);border-radius:15px;padding:12px;background:#faf8ff;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.saved-item strong{display:block;font-size:13.5px}
+.saved-item span{font-size:11.5px;color:var(--muted)}
+
+.teacher-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:#f7f4ff;border:1px solid #e3dafc;border-radius:18px;padding:16px}
+.stat-card .num-big{font-size:26px;font-weight:900;color:var(--purple)}
+.stat-card .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+.submission-card{
+  border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;margin-bottom:12px;
+}
+.submission-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill-badge{
+  background:#eee9ff;color:var(--purple);padding:4px 10px;border-radius:99px;
+  font-size:11.5px;font-weight:800;
+}
+.qa-log{
+  margin-top:10px;padding:10px 12px;border-radius:12px;
+  background:#f8f7fc;border:1px solid #ece8f6;font-size:12.5px;line-height:1.5;
+}
+
+#book{position:relative}
+#book:before{content:"";position:absolute;top:-3px;right:34px;width:28px;height:56px;background:var(--coral);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+#book h2{padding-right:70px}
+.output{
+  background:var(--paper);border:0;border-left:8px double #ff9aa8;border-radius:10px 24px 24px 10px;
+  padding:26px 28px 26px 30px;font-size:18px;line-height:1.9;white-space:pre-wrap;
+  box-shadow:inset 0 0 50px rgba(214,170,90,.18),0 8px 0 rgba(120,90,40,.18);
+}
+.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.footer-actions button{flex:1}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.page-footer{color:rgba(240,235,255,0.82)}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#fff;color:#2a1f6b;border:3px solid var(--gold);font-weight:800;
+  box-shadow:0 6px 0 var(--gold-d);padding:12px 18px;border-radius:12px;
+  display:none;z-index:50;font-size:14px;
+}
+.modal-backdrop{
+  position:fixed;inset:0;background:#140f2b99;display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:40;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:500px;background:#fff;border-radius:28px;
+  padding:22px;box-shadow:0 20px 50px #1e263833;border:3px solid #fff;
+  max-height:90vh;overflow-y:auto;
+}
+.modal h3{margin:0 0 6px;font-size:19px}
+.modal-group{margin-top:12px}
+.modal-group label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+
+.status-badge{display:inline-block;margin-top:5px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800}
+.status-badge.draft{background:#fff4d6;color:#7a5a10}
+.status-badge.sent{background:#e3f3ff;color:#1d5f8f}
+.status-badge.reviewed{background:#dcf7eb;color:#1b6e4e}
+.feedback-box{margin-top:14px;padding:14px 16px;border-radius:16px;background:#f1ecff;border:1px solid #cfc2ff;line-height:1.55}
+.feedback-box p{margin:6px 0 0;white-space:pre-wrap}
+.review-box{margin-top:12px;padding:12px;border-radius:14px;background:#f8f7fc;border:1px solid #ece8f6;display:grid;gap:8px}
+
+@media(max-width:900px){.choices{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:26px 22px}
+  .hero .hero-text p{max-width:100%}
+  .stage{height:230px}
+  .stage .book{font-size:110px}
+  .stage .mascot{font-size:70px;margin-bottom:44px}
+  .orbit{font-size:32px}
+  .student-meta,.teacher-stats{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .shell{padding:13px}
+  .choices{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:17px}
+  .tag{display:none}
+  .step{min-width:30%}
+  .hero h1{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{
+  body{background:white}
+  body:before,.top,.hero,.progress,.form-panel,.ai,.footer-actions,.no-print,.modal-backdrop{display:none!important}
+  .layout{display:block}
+  .panel{box-shadow:none;border:0}
+  .output{border:0}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top no-print">
+    <div class="brand">
+      <div class="logo">✎</div>
+      <div>ҚАЗАҚША СТОРИТЕЛЛИНГ<br><span style="font-size:12px;color:#cfc5f5;font-weight:700">ОҚУ ЖӘНЕ ШЫҒАРМАШЫЛЫҚ ПЛАТФОРМАСЫ</span></div>
+    </div>
+
+    <div class="top-actions">
+      <div class="role-switch" role="tablist" aria-label="Рөлді таңдау">
+        <button class="role-btn active" id="roleStudentBtn" onclick="switchRole('student')">🎒 Оқушы</button>
+        <button class="role-btn" id="roleTeacherBtn" onclick="switchRole('teacher')">👩‍🏫 Мұғалім</button>
+      </div>
+      <span class="mode-pill" id="syncModeBadge">Бұлт: 175-3g</span>
+      <span class="mode-pill" id="aiModeBadge">ЖИ: Жергілікті тәлімгер</span>
+      <span class="tag">БАСТАУЫШ СЫНЫП</span>
+      <button class="secondary" onclick="openSettings()">⚙️ Баптаулар</button>
+    </div>
+  </header>
+
+  <section class="hero no-print">
+    <div class="hero-text">
+      <h1 id="heroTitle">Әр оқиғаның авторы — сен!</h1>
+      <p id="heroDesc">Кейіпкер мен орынды таңда, өз сөзіңмен жаз. ЖИ-көмекші мәтініңді оқып, жеке сұрақтар қояды — бірақ шығарманы сенің орныңа жазбайды.</p>
+      <button class="primary" onclick="scrollToMain()">Оқиға жазуды бастау</button>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <span class="moon"></span>
+      <span class="book">📖</span>
+      <span class="mascot" id="heroMascot">🦊</span>
+      <span class="orbit" style="--d:1;left:2%;top:26%">🤖</span>
+      <span class="orbit" style="--d:2;left:26%;top:2%">🦉</span>
+      <span class="orbit" style="--d:3;right:3%;top:46%">🐻</span>
+      <span class="orbit" style="--d:4;left:7%;bottom:4%">🐿️</span>
+      <span class="orbit" style="--d:5;right:22%;bottom:1%">🔭</span>
+    </div>
+  </section>
+
+  <!-- ОҚУШЫ ПЛАТФОРМАСЫ -->
+  <div id="studentView">
+    <nav class="progress no-print" aria-label="Оқиға қадамдары">
+      <div class="step active" id="s1">1. Кейіпкер</div>
+      <div class="step" id="s2">2. Орын</div>
+      <div class="step" id="s3">3. Жағдай</div>
+      <div class="step" id="s4">4. Әңгіме</div>
+      <div class="step" id="s5">5. Кітап</div>
+    </nav>
+
+    <main class="layout" id="workspace">
+      <section class="panel form-panel">
+        <h2>Менің оқиғам</h2>
+        <p class="sub" id="activePromptSub">Тапсырма: Еркін шығармашылық оқиға құрастыр. Өз ойыңды анық жеткізуге тырыс.</p>
+
+        <div class="student-meta">
+          <div>
+            <label class="small" style="display:block;font-weight:800;margin-bottom:5px">Оқушының аты-жөні</label>
+            <input class="field" id="studentNameInput" placeholder="Мысалы: Әлихан С.">
+          </div>
+          <div>
+            <label class="small" style="display:block;font-weight:800;margin-bottom:5px">Тапсырма тақырыбы</label>
+            <select class="field" id="promptSelect" onchange="applyPromptChange()"></select>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>① Басты кейіпкерді таңда (12 кейіпкер)</h3>
+          <div class="choices" id="characters">
+            <button class="choice selected" data-value="Ақылды түлкі" onclick="selectChoice(this,'character')"><span class="emoji">🦊</span><strong>Ақылды түлкі</strong></button>
+            <button class="choice" data-value="Батыл робот" onclick="selectChoice(this,'character')"><span class="emoji">🤖</span><strong>Батыл робот</strong></button>
+            <button class="choice" data-value="Кішкентай зерттеуші" onclick="selectChoice(this,'character')"><span class="emoji">🧒</span><strong>Зерттеуші</strong></button>
+            <button class="choice" data-value="Мейірімді аю" onclick="selectChoice(this,'character')"><span class="emoji">🐻</span><strong>Мейірімді аю</strong></button>
+            <button class="choice" data-value="Дана үкі" onclick="selectChoice(this,'character')"><span class="emoji">🦉</span><strong>Дана үкі</strong></button>
+            <button class="choice" data-value="Жүйрік құлыншақ" onclick="selectChoice(this,'character')"><span class="emoji">🐴</span><strong>Жүйрік құлыншақ</strong></button>
+            <button class="choice" data-value="Қиялшыл суретші" onclick="selectChoice(this,'character')"><span class="emoji">🎨</span><strong>Қиялшыл суретші</strong></button>
+            <button class="choice" data-value="Тапқыр тиін" onclick="selectChoice(this,'character')"><span class="emoji">🐿️</span><strong>Тапқыр тиін</strong></button>
+            <button class="choice" data-value="Жұлдызшы қыз" onclick="selectChoice(this,'character')"><span class="emoji">🔭</span><strong>Жұлдызшы қыз</strong></button>
+            <button class="choice" data-value="Әнші торғай" onclick="selectChoice(this,'character')"><span class="emoji">🐦</span><strong>Әнші торғай</strong></button>
+            <button class="choice" data-value="Бағбан бала" onclick="selectChoice(this,'character')"><span class="emoji">🌱</span><strong>Бағбан бала</strong></button>
+            <button class="choice" data-value="Қиялдағы кейіпкерім" onclick="selectChoice(this,'character')"><span class="emoji">✨</span><strong>Өз кейіпкерім</strong></button>
+          </div>
+          <input class="field" id="customCharacter" placeholder="Өз кейіпкеріңді сипатта..." style="margin-top:10px;display:none">
+        </div>
+
+        <div class="section">
+          <h3>② Оқиға қай жерде өтеді? (12 орын)</h3>
+          <div class="choices" id="places">
+            <button class="choice selected" data-value="сиқырлы орманда" onclick="selectChoice(this,'place')"><span class="emoji">🌳</span><strong>Сиқырлы орман</strong></button>
+            <button class="choice" data-value="су астындағы қалада" onclick="selectChoice(this,'place')"><span class="emoji">🫧</span><strong>Теңіз асты</strong></button>
+            <button class="choice" data-value="алыстағы ғаламшарда" onclick="selectChoice(this,'place')"><span class="emoji">🪐</span><strong>Алыс ғаламшар</strong></button>
+            <button class="choice" data-value="әдемі қазақ ауылында" onclick="selectChoice(this,'place')"><span class="emoji">🏡</span><strong>Қазақ ауылы</strong></button>
+            <button class="choice" data-value="болашақ қаласында" onclick="selectChoice(this,'place')"><span class="emoji">🏙️</span><strong>Болашақ қаласы</strong></button>
+            <button class="choice" data-value="биік тау баурайында" onclick="selectChoice(this,'place')"><span class="emoji">⛰️</span><strong>Тау баурайы</strong></button>
+            <button class="choice" data-value="ұшып жүретін аралда" onclick="selectChoice(this,'place')"><span class="emoji">🏝️</span><strong>Ұшпа арал</strong></button>
+            <button class="choice" data-value="көне кітапханада" onclick="selectChoice(this,'place')"><span class="emoji">📚</span><strong>Көне кітапхана</strong></button>
+            <button class="choice" data-value="жұлдызды обсерваторияда" onclick="selectChoice(this,'place')"><span class="emoji">🌌</span><strong>Жұлдыз бағы</strong></button>
+            <button class="choice" data-value="көктемгі гүлді алқапта" onclick="selectChoice(this,'place')"><span class="emoji">🌷</span><strong>Гүлді алқап</strong></button>
+            <button class="choice" data-value="мұзды солтүстік өлкеде" onclick="selectChoice(this,'place')"><span class="emoji">❄️</span><strong>Мұзды өлке</strong></button>
+            <button class="choice" data-value="өнертапқыш шеберханасында" onclick="selectChoice(this,'place')"><span class="emoji">🛠️</span><strong>Шеберхана</strong></button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>③ Қандай қызықты жағдай болды?</h3>
+          <div class="choices" id="problems">
+            <button class="choice selected" data-value="сиқырлы кілтін жоғалтып алды" onclick="selectChoice(this,'problem')"><span class="emoji">🗝️</span><strong>Кілт жоғалды</strong></button>
+            <button class="choice" data-value="досын таба алмай қалды" onclick="selectChoice(this,'problem')"><span class="emoji">🔎</span><strong>Досын іздеді</strong></button>
+            <button class="choice" data-value="жұмбақ хат алды" onclick="selectChoice(this,'problem')"><span class="emoji">✉️</span><strong>Жұмбақ хат</strong></button>
+            <button class="choice" data-value="күтпеген қонақпен кездесті" onclick="selectChoice(this,'problem')"><span class="emoji">👽</span><strong>Бейтаныс қонақ</strong></button>
+            <button class="choice" data-value="өзгелерге көмектесуі керек болды" onclick="selectChoice(this,'problem')"><span class="emoji">💛</span><strong>Көмек қажет</strong></button>
+            <button class="choice" data-value="құпия карта тауып алды" onclick="selectChoice(this,'problem')"><span class="emoji">🗺️</span><strong>Құпия карта</strong></button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>④ Өз ойыңды жаз</h3>
+          <p class="small">Әңгіменің басын, оқиғаның дамуын және соңын өз сөзіңмен толықтыр.</p>
+          <div class="story-steps">
+            <div class="story-card">
+              <label><span class="num">1</span> Оқиғаның басы</label>
+              <textarea class="field" id="beginning" placeholder="Бір күні..."></textarea>
+            </div>
+            <div class="story-card">
+              <label><span class="num">2</span> Оқиғаның дамуы</label>
+              <textarea class="field" id="middle" placeholder="Кенеттен... Содан кейін..."></textarea>
+            </div>
+            <div class="story-card">
+              <label><span class="num">3</span> Оқиғаның соңы</label>
+              <textarea class="field" id="ending" placeholder="Ақырында... Содан бері..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="secondary" id="askAiBtn" onclick="askAiCoach()">✨ Жазғаныма сұрақ қой</button>
+          <button class="primary" onclick="makeStory()">Әңгімемді жинақтау →</button>
+        </div>
+      </section>
+
+      <aside>
+        <div class="ai">
+          <div class="ai-head">
+            <div class="bot">🤖</div>
+            <div>Ақылды көмекші<br><span class="small">Мәтініңді оқып, сұрақ қоятын тәлімгер</span></div>
+          </div>
+          <p id="aiMessage">Сәлем, жас жазушы! Жазған жолдарыңды оқып, саған жеке сұрақтар қоямын. Дайын әңгімені өзің құрастырасың!</p>
+          <div class="hint" id="hintBox">💡 Кейіпкер мен орынды таңдап, «Оқиғаның басы» бөліміне 1–2 сөйлем жаз да, «Жазғаныма сұрақ қой» батырмасын бас.</div>
+
+          <div class="ask-box">
+            <input class="field" id="studentQuestionInput" placeholder="Көмекшіге ойыңды немесе сұрағыңды жаз...">
+            <button class="secondary" id="replyAiBtn" onclick="askAiCoach(true)">Сұрақ жіберу</button>
+          </div>
+
+          <div class="guard-note">
+            <strong>Авторлық ереже:</strong> Көмекші шығарма немесе дайын абзац жазып бермейді — тек ойыңды тереңдетуге жеке сұрақ қояды.
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <h3 style="margin:0">📁 Менің сақталған әңгімелерім</h3>
+            <button class="secondary" style="flex:0 0 auto;padding:6px 10px;font-size:12px" onclick="syncFromCloud(true)">🔄 Жаңарту</button>
+          </div>
+          <p class="small">Жіберілген әңгімелерің мен мұғалімнің бағасы/пікірі осында көрінеді:</p>
+          <button class="soft" style="width:100%;margin-bottom:10px" onclick="newStory()">✏️ Жаңа әңгіме бастау</button>
+          <div class="saved-list" id="studentSavedList"></div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h3 style="margin:0 0 10px">🌟 Көркем сөз қоржыны</h3>
+          <p class="small">Өз сөйлеміңде қолданып көр:</p>
+          <div class="row" style="gap:6px">
+            <span class="tag">кенеттен</span><span class="tag">лезде</span><span class="tag">таңғалды</span>
+            <span class="tag">қуаныштан</span><span class="tag">батылдықпен</span><span class="tag">ақырында</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="panel" id="book" style="margin-top:20px;display:none">
+      <h2>📖 Менің алғашқы әңгімем</h2>
+      <p class="sub">Міне, сенің авторлық шығармаң! Қайта оқып, толықтыра аласың.</p>
+      <input class="field" id="storyTitle" placeholder="Әңгімеңе тақырып қой..." style="margin-bottom:12px">
+      <input class="field" id="author" placeholder="Автордың аты (қалауың бойынша)" style="margin-bottom:12px">
+      <div id="storyStatus" class="no-print"></div>
+      <div class="output" id="storyOutput" style="margin-top:8px"></div>
+      <div id="feedbackBox"></div>
+      <div class="footer-actions no-print">
+        <button class="secondary" onclick="window.print()">🖨️ Басып шығару / PDF</button>
+        <button class="secondary" onclick="copyStory()">Көшіру</button>
+        <button class="secondary" onclick="saveStory()">💾 Жоба ретінде сақтау</button>
+        <button class="primary" onclick="submitStory()">📨 Мұғалімге жіберу</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- МҰҒАЛІМ ПЛАТФОРМАСЫ -->
+  <section class="panel" id="teacherView" style="display:none">
+    <div class="no-print" style="float:right;display:flex;gap:8px">
+      <button class="secondary" onclick="syncFromCloud(true)">🔄 Жаңарту</button>
+      <button class="soft" onclick="teacherLogout()">🚪 Шығу</button>
+    </div>
+    <h2>👩‍🏫 Мұғалім кабинеті: Оқушы жұмыстары және тапсырмалар</h2>
+    <p class="sub">Оқушылардың жазған оқиғаларын, ЖИ-дің қойған сұрақтарын қарап, баға қойып, кері байланыс бере аласыз.</p>
+
+    <div class="teacher-stats">
+      <div class="stat-card">
+        <div class="num-big" id="statTotalStories">0</div>
+        <div class="lbl">Мұғалімге жіберілген жұмыс</div>
+      </div>
+      <div class="stat-card">
+        <div class="num-big" id="statTotalWords">0</div>
+        <div class="lbl">Жалпы жазылған сөз саны</div>
+      </div>
+      <div class="stat-card">
+        <div class="num-big" id="statTotalPrompts">0</div>
+        <div class="lbl">Белсенді тапсырма тақырыптары</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>➕ Жаңа тапсырма тақырыбын қосу</h3>
+      <div class="row">
+        <input class="field" id="newPromptTitle" placeholder="Тақырып атауы (мысалы: Кейіпкерге хат)">
+        <input class="field" id="newPromptGuide" placeholder="Оқушыға бағыт (мысалы: Кейіпкер нені үйренді? Соны жаз)">
+        <button class="primary" style="flex:0 0 auto" onclick="addTeacherPrompt()">Қосу</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="row" style="margin-bottom:10px">
+        <h3 style="margin:0">📝 Оқушылардың жұмыстары мен ЖИ сұрақтары</h3>
+        <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="secondary" onclick="exportCsv()">⬇️ CSV жүктеу</button>
+          <button class="secondary" onclick="seedDemoData()">Үлгі жұмыс қосу</button>
+          <button class="danger-soft" onclick="clearAllStories()">Барлығын тазалау</button>
+        </div>
+      </div>
+      <div id="teacherSubmissionsList"></div>
+    </div>
+  </section>
+
+  <p class="small page-footer no-print" style="text-align:center;margin:22px 0">«Қазақша сторителлинг» · Оқушы мен мұғалімге арналған веб-платформа</p>
+</div>
+
+<!-- БАПТАУЛАР МОДАЛЫ -->
+<div class="modal-backdrop no-print" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <h3 id="settingsTitle">⚙️ ЖИ және құрылғыаралық синхрондау баптауы</h3>
+    <p class="small">Бірнеше құрылғыда жұмыс істеу үшін барлық құрылғыға бірдей <strong>Сынып коды</strong> мен <strong>Firebase Realtime Database URL</strong> енгізіңіз.</p>
+
+    <div class="modal-group">
+      <label for="classCodeInput">Сынып коды (барлық құрылғыда бірдей болсын)</label>
+      <input class="field" id="classCodeInput" placeholder="Мысалы: 175-3g">
+    </div>
+    <div class="modal-group">
+      <label for="firebaseUrlInput">Firebase Realtime Database URL</label>
+      <input class="field" id="firebaseUrlInput" placeholder="https://storyteller-63d50-default-rtdb.firebaseio.com">
+    </div>
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+
+    <p class="small">Нағыз жасанды интеллект жауабын қосу үшін Gemini API кілтін енгізіңіз. Кілт енгізілмесе, көмекші жергілікті сұрақ-тәлімгер режимінде жұмыс істейді.</p>
+    <div class="modal-group">
+      <label for="apiKeyInput">Gemini API кілті</label>
+      <input class="field" id="apiKeyInput" type="password" placeholder="AIzaSy...">
+    </div>
+    <div class="modal-group">
+      <label for="modelSelect">Модель</label>
+      <select class="field" id="modelSelect">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="soft" onclick="clearSettings()">Тазалау</button>
+      <button class="soft" onclick="closeSettings()">Жабу</button>
+      <button class="primary" onclick="saveSettings()">Сақтау</button>
+    </div>
+  </div>
+</div>
+
+<!-- МҰҒАЛІМ КІРУ МОДАЛЫ -->
+<div class="modal-backdrop no-print" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <h3 id="authTitle">🔐 Мұғалім кабинетіне кіру</h3>
+    <p class="small" id="authHint"></p>
+    <div class="modal-group">
+      <label for="authLogin">Логин</label>
+      <input class="field" id="authLogin" autocomplete="username" onkeydown="if(event.key==='Enter')submitTeacherAuth()">
+    </div>
+    <div class="modal-group">
+      <label for="authPass">Құпия сөз</label>
+      <input class="field" id="authPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitTeacherAuth()">
+    </div>
+    <div class="modal-group" id="authConfirmGroup" style="display:none">
+      <label for="authPass2">Құпия сөзді қайталаңыз</label>
+      <input class="field" id="authPass2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitTeacherAuth()">
+    </div>
+    <p class="small" id="authError" style="color:#b42346;font-weight:800;min-height:18px;margin:10px 0 0"></p>
+    <div class="row" style="margin-top:10px">
+      <button class="soft" onclick="closeTeacherAuth()">Бас тарту</button>
+      <button class="primary" onclick="submitTeacherAuth()">Кіру</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_FIREBASE_URL = 'https://storyteller-63d50-default-rtdb.firebaseio.com';
+const DEFAULT_CLASS_CODE = '175-3g';
+
+const STORAGE_KEY = 'kazakshaStorytellerAiSettings';
+const STORIES_KEY = 'storytellerStories';
+const PROMPTS_KEY = 'storytellerTeacherPrompts';
+const AUTH_KEY = 'storytellerTeacherAuth';
+
+const DEFAULT_PROMPTS = [
+  { id: 'free', title: 'Еркін шығармашылық оқиға', guide: 'Өз ойыңды басы, дамуы және соңы бойынша рет-ретімен жаз.' },
+  { id: 'lesson', title: 'Оқиғадан түйген сабақ', guide: 'Кейіпкер қандай қиындыққа тап болды және соңында нені түсінді?' },
+  { id: 'dialogue', title: 'Кейіпкерлердің кездесуі', guide: 'Кейіпкер жаңа біреумен кездескенде не болғанын суретте.' }
+];
+
+const GRADES = ['⭐⭐⭐ Тамаша', '⭐⭐ Жақсы', '⭐ Жұмыс істей түс'];
+
+let selected = {
+  character: 'Ақылды түлкі',
+  place: 'сиқырлы орманда',
+  problem: 'сиқырлы кілтін жоғалтып алды'
+};
+
+let currentCoachLog = [];
+let currentStoryId = null;
+let authFails = 0;
+let authLockUntil = 0;
+
+const STRICT_SYSTEM_PROMPT = `
+Сен — қазақ тілінде сөйлейтін, бастауыш сынып оқушыларына арналған жылы, қолдаушы әрі талапшыл жазу тәлімгерісің («Ақылды көмекші»).
+БАСТЫ ЕРЕЖЕЛЕР:
+1. ЕШҚАШАН оқушының орнына шығарма, әңгіме, жалғастыру абзацын немесе дайын сөйлемдерді жазып берме! Тіпті оқушы "менің орныма жазып бер", "әңгіме құрап бер" немесе "не жазайын?" десе де, дайын мәтін бермей, оны өзі ойлануға бағыттайтын сұрақ қой.
+2. Оқушының қазір жазған нақты сөздерін оқып, сол сөздердегі идеяға немесе кейіпкер/орын/мәселеге тікелей сүйеніп, қазақша 1–2 нақты, қызықты сұрақ қой.
+3. Алдымен баланың жазғанындағы бір жақсы детальды қысқаша мақта (егер әлі ештеңе жазбаса, қысылмай бірінші сөйлемін бастауға шақыр).
+4. Жауабың қысқа, түсінікті, балаға жағымды үнде және тек сұрақ пен ой қозғау түрінде болсын.
+`;
+
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+}
+
+function getSyncConfig() {
+  const cfg = loadSettings();
+  const hasClearedUrl = cfg.clearedFirebaseUrl === true;
+  const rawUrl = hasClearedUrl ? (cfg.firebaseUrl || '') : (cfg.firebaseUrl || DEFAULT_FIREBASE_URL);
+  const dbUrl = rawUrl.trim().replace(/\/+$/, '');
+  const classCode = (cfg.classCode || DEFAULT_CLASS_CODE).trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  return { enabled: Boolean(dbUrl), dbUrl, classCode };
+}
+
+function cloudRoomUrl(path) {
+  const { dbUrl, classCode } = getSyncConfig();
+  return `${dbUrl}/rooms/${encodeURIComponent(classCode)}/${path}.json`;
+}
+
+async function cloudGet(path) {
+  const { enabled } = getSyncConfig();
+  if (!enabled) return null;
+  const res = await fetch(cloudRoomUrl(path));
+  if (!res.ok) throw new Error('Cloud GET ' + res.status);
+  return res.json();
+}
+
+async function cloudPut(path, data) {
+  const { enabled } = getSyncConfig();
+  if (!enabled) return false;
+  const res = await fetch(cloudRoomUrl(path), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Cloud PUT ' + res.status);
+  return true;
+}
+
+function mergeByUpdatedAt(localArr, remoteArr) {
+  const map = new Map();
+  for (const item of (Array.isArray(localArr) ? localArr : [])) {
+    if (item && item.id) map.set(item.id, item);
+  }
+  for (const item of (Array.isArray(remoteArr) ? remoteArr : [])) {
+    if (!item || !item.id) continue;
+    const prev = map.get(item.id);
+    if (!prev || (item.updatedAt || 0) >= (prev.updatedAt || 0)) {
+      map.set(item.id, item);
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+async function syncFromCloud(showToast = false) {
+  const { enabled } = getSyncConfig();
+  if (!enabled) {
+    if (showToast) toast('Баптаулардан Firebase URL енгізіңіз.');
+    return;
+  }
+  try {
+    const [remoteStories, remotePrompts, remoteAuth] = await Promise.all([
+      cloudGet('stories'),
+      cloudGet('prompts'),
+      cloudGet('auth')
+    ]);
+
+    if (Array.isArray(remoteStories)) {
+      const merged = mergeByUpdatedAt(loadStories(), remoteStories);
+      saveStoriesArray(merged, false);
+    }
+    if (Array.isArray(remotePrompts) && remotePrompts.length) {
+      savePromptsArray(remotePrompts, false);
+      renderPromptSelect();
+    }
+    if (remoteAuth && remoteAuth.login && remoteAuth.hash && !getTeacherAccount()) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(remoteAuth));
+    }
+
+    renderStudentSavedList();
+    renderStoryMeta();
+    if (document.getElementById('teacherView').style.display === 'block') {
+      renderTeacherView();
+    }
+    if (showToast) toast('Деректер жаңартылды!');
+  } catch (e) {
+    if (showToast) toast('Синхрондау қатесі: Firebase базасы ашық екенін тексеріңіз.');
+  }
+}
+
+async function pushStoriesToCloud(arr) {
+  if (!getSyncConfig().enabled) return;
+  try { await cloudPut('stories', arr); } catch {}
+}
+
+async function pushPromptsToCloud(arr) {
+  if (!getSyncConfig().enabled) return;
+  try { await cloudPut('prompts', arr); } catch {}
+}
+
+async function pushAuthToCloud(acc) {
+  if (!getSyncConfig().enabled) return;
+  try { await cloudPut('auth', acc); } catch {}
+}
+
+function loadStories() {
+  try { return JSON.parse(localStorage.getItem(STORIES_KEY) || '[]'); } catch { return []; }
+}
+
+function saveStoriesArray(arr, syncCloud = true) {
+  localStorage.setItem(STORIES_KEY, JSON.stringify(arr));
+  if (syncCloud) pushStoriesToCloud(arr);
+}
+
+function loadPrompts() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PROMPTS_KEY) || 'null');
+    return Array.isArray(p) && p.length ? p : DEFAULT_PROMPTS;
+  } catch {
+    return DEFAULT_PROMPTS;
+  }
+}
+
+function savePromptsArray(arr, syncCloud = true) {
+  localStorage.setItem(PROMPTS_KEY, JSON.stringify(arr));
+  if (syncCloud) pushPromptsToCloud(arr);
+}
+
+function renderPromptSelect() {
+  const prompts = loadPrompts();
+  const sel = document.getElementById('promptSelect');
+  const prevVal = sel.value;
+  sel.innerHTML = prompts.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`).join('');
+  if (prevVal && prompts.some(p => p.id === prevVal)) {
+    sel.value = prevVal;
+  }
+  applyPromptChange();
+}
+
+function applyPromptChange() {
+  const prompts = loadPrompts();
+  const sel = document.getElementById('promptSelect');
+  const found = prompts.find(p => p.id === sel.value) || prompts[0];
+  document.getElementById('activePromptSub').textContent = `Тапсырма (${found.title}): ${found.guide}`;
+}
+
+function addTeacherPrompt() {
+  if (!requireTeacher()) return;
+  const titleEl = document.getElementById('newPromptTitle');
+  const guideEl = document.getElementById('newPromptGuide');
+  const title = titleEl.value.trim();
+  const guide = guideEl.value.trim() || 'Өз ойыңды басы, дамуы және соңы бойынша жаз.';
+  if (!title) {
+    toast('Тапсырма тақырыбын жазыңыз.');
+    return;
+  }
+  const prompts = loadPrompts();
+  prompts.push({ id: 'p_' + Date.now(), title, guide });
+  savePromptsArray(prompts);
+  titleEl.value = '';
+  guideEl.value = '';
+  renderPromptSelect();
+  renderTeacherView();
+  toast('Жаңа тапсырма қосылды!');
+}
+
+function getTeacherAccount() {
+  try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch { return null; }
+}
+
+function isTeacherAuthed() {
+  try { return sessionStorage.getItem('teacherAuthed') === '1'; } catch { return false; }
+}
+
+function requireTeacher() {
+  if (isTeacherAuthed()) return true;
+  toast('Бұл әрекет тек мұғалімге рұқсат етілген.');
+  return false;
+}
+
+async function hashPassword(pw, salt) {
+  const data = salt + ':' + pw;
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 5381;
+  for (const c of data) h = ((h << 5) + h + c.charCodeAt(0)) | 0;
+  return 'x' + (h >>> 0).toString(16);
+}
+
+async function openTeacherAuth() {
+  if (getSyncConfig().enabled && !getTeacherAccount()) {
+    await syncFromCloud(false);
+  }
+  const acc = getTeacherAccount();
+  document.getElementById('authTitle').textContent = acc ? '🔐 Мұғалім кабинетіне кіру' : '🔐 Мұғалім тіркелгісін жасау';
+  document.getElementById('authHint').textContent = acc
+    ? 'Логин мен құпия сөзіңізді енгізіңіз.'
+    : 'Бірінші кіру: өзіңізге логин мен құпия сөз ойлап табыңыз (кемінде 6 таңба). Оларды оқушыларға айтпаңыз.';
+  document.getElementById('authConfirmGroup').style.display = acc ? 'none' : 'block';
+  ['authLogin', 'authPass', 'authPass2'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('authError').textContent = '';
+  document.getElementById('authModal').classList.add('open');
+  document.getElementById('authLogin').focus();
+}
+
+function closeTeacherAuth() {
+  document.getElementById('authModal').classList.remove('open');
+}
+
+async function submitTeacherAuth() {
+  const errEl = document.getElementById('authError');
+  const login = document.getElementById('authLogin').value.trim().toLowerCase();
+  const pw = document.getElementById('authPass').value;
+  let acc = getTeacherAccount();
+  if (Date.now() < authLockUntil) {
+    errEl.textContent = 'Тым көп қате әрекет. Біраз күтіп, қайта көріңіз.';
+    return;
+  }
+  if (!login || !pw) { errEl.textContent = 'Логин мен құпия сөзді толтырыңыз.'; return; }
+
+  if (!acc) {
+    if (pw.length < 6) { errEl.textContent = 'Құпия сөз кемінде 6 таңбадан тұруы керек.'; return; }
+    if (pw !== document.getElementById('authPass2').value) { errEl.textContent = 'Құпия сөздер сәйкес келмейді.'; return; }
+    const salt = Array.from({ length: 8 }, () => Math.floor(Math.random() * 36).toString(36)).join('') + Date.now().toString(36);
+    const hash = await hashPassword(pw, salt);
+    acc = { login, salt, hash };
+    localStorage.setItem(AUTH_KEY, JSON.stringify(acc));
+    await pushAuthToCloud(acc);
+  } else {
+    const hash = await hashPassword(pw, acc.salt);
+    if (login !== acc.login || hash !== acc.hash) {
+      authFails++;
+      if (authFails >= 5) { authLockUntil = Date.now() + 30000; authFails = 0; }
+      errEl.textContent = 'Логин немесе құпия сөз дұрыс емес.';
+      return;
+    }
+  }
+  authFails = 0;
+  sessionStorage.setItem('teacherAuthed', '1');
+  closeTeacherAuth();
+  await switchRole('teacher');
+  toast('Қош келдіңіз!');
+}
+
+function teacherLogout() {
+  switchRole('student');
+  toast('Мұғалім кабинетінен шықтыңыз.');
+}
+
+async function switchRole(role) {
+  if (role === 'teacher' && !isTeacherAuthed()) { openTeacherAuth(); return; }
+  if (role === 'student') { try { sessionStorage.removeItem('teacherAuthed'); } catch {} }
+  const isTeacher = role === 'teacher';
+  document.getElementById('roleStudentBtn').classList.toggle('active', !isTeacher);
+  document.getElementById('roleTeacherBtn').classList.toggle('active', isTeacher);
+  document.getElementById('studentView').style.display = isTeacher ? 'none' : 'block';
+  document.getElementById('teacherView').style.display = isTeacher ? 'block' : 'none';
+
+  if (getSyncConfig().enabled) {
+    await syncFromCloud(false);
+  }
+
+  if (isTeacher) {
+    document.getElementById('heroTitle').textContent = 'Мұғалім бақылауы және тапсырма басқаруы';
+    document.getElementById('heroDesc').textContent = 'Оқушылардың шығармашылық қадамдарын, ЖИ-дің бағыттаушы сұрақтарын қарап, баға қойып, кері байланыс беріңіз.';
+    document.getElementById('heroMascot').textContent = '🦉';
+    renderTeacherView();
+  } else {
+    document.getElementById('heroTitle').textContent = 'Әр оқиғаның авторы — сен!';
+    document.getElementById('heroDesc').textContent = 'Кейіпкер мен орынды таңда, өз сөзіңмен жаз. ЖИ-көмекші мәтініңді оқып, жеке сұрақтар қояды — бірақ шығарманы сенің орныңа жазбайды.';
+    document.getElementById('heroMascot').textContent = '🦊';
+    renderStudentSavedList();
+    renderStoryMeta();
+  }
+}
+
+function scrollToMain() {
+  const target = document.getElementById('teacherView').style.display === 'block'
+    ? document.getElementById('teacherView')
+    : document.getElementById('workspace');
+  target.scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateModeBadge() {
+  const cfg = loadSettings();
+  const aiBadge = document.getElementById('aiModeBadge');
+  if (cfg.apiKey && cfg.apiKey.trim()) {
+    aiBadge.textContent = 'ЖИ: ' + (cfg.model || 'gemini-2.5-flash');
+    aiBadge.classList.add('live');
+  } else {
+    aiBadge.textContent = 'ЖИ: Жергілікті тәлімгер';
+    aiBadge.classList.remove('live');
+  }
+
+  const sync = getSyncConfig();
+  const syncBadge = document.getElementById('syncModeBadge');
+  if (sync.enabled) {
+    syncBadge.textContent = 'Бұлт: ' + sync.classCode;
+    syncBadge.classList.add('sync');
+  } else {
+    syncBadge.textContent = 'Синхрондау: Жергілікті';
+    syncBadge.classList.remove('sync');
+  }
+}
+
+function openSettings() {
+  const cfg = loadSettings();
+  const sync = getSyncConfig();
+  document.getElementById('classCodeInput').value = cfg.classCode || DEFAULT_CLASS_CODE;
+  document.getElementById('firebaseUrlInput').value = sync.dbUrl || '';
+  document.getElementById('apiKeyInput').value = cfg.apiKey || '';
+  document.getElementById('modelSelect').value = cfg.model || 'gemini-2.5-flash';
+  document.getElementById('settingsModal').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('open');
+}
+
+async function saveSettings() {
+  const classCode = document.getElementById('classCodeInput').value.trim();
+  const firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
+  const apiKey = document.getElementById('apiKeyInput').value.trim();
+  const model = document.getElementById('modelSelect').value;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    classCode,
+    firebaseUrl,
+    clearedFirebaseUrl: !firebaseUrl,
+    apiKey,
+    model
+  }));
+  updateModeBadge();
+  closeSettings();
+  toast('Баптаулар сақталды!');
+  if (firebaseUrl) {
+    await syncFromCloud(true);
+  }
+}
+
+function clearSettings() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    classCode: DEFAULT_CLASS_CODE,
+    firebaseUrl: '',
+    clearedFirebaseUrl: true,
+    apiKey: '',
+    model: 'gemini-2.5-flash'
+  }));
+  document.getElementById('classCodeInput').value = DEFAULT_CLASS_CODE;
+  document.getElementById('firebaseUrlInput').value = '';
+  document.getElementById('apiKeyInput').value = '';
+  updateModeBadge();
+  toast('Баптаулар тазаланды.');
+}
+
+function selectChoice(btn, type) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.choice').forEach(x => x.classList.remove('selected'));
+  btn.classList.add('selected');
+  selected[type] = btn.dataset.value;
+  if (type === 'character') {
+    document.getElementById('customCharacter').style.display =
+      btn.dataset.value === 'Қиялдағы кейіпкерім' ? 'block' : 'none';
+  }
+  updateProgress();
+}
+
+function character() {
+  return selected.character === 'Қиялдағы кейіпкерім'
+    ? (document.getElementById('customCharacter').value.trim() || 'Қиялдағы кейіпкер')
+    : selected.character;
+}
+
+function getDraftState() {
+  const prompts = loadPrompts();
+  const activePrompt = prompts.find(p => p.id === document.getElementById('promptSelect').value) || prompts[0];
+  return {
+    studentName: document.getElementById('studentNameInput').value.trim() || 'Жас автор',
+    promptTitle: activePrompt ? activePrompt.title : 'Еркін оқиға',
+    character: character(),
+    place: selected.place,
+    problem: selected.problem,
+    beginning: document.getElementById('beginning').value.trim(),
+    middle: document.getElementById('middle').value.trim(),
+    ending: document.getElementById('ending').value.trim(),
+    extraNote: document.getElementById('studentQuestionInput').value.trim()
+  };
+}
+
+function updateProgress() {
+  const draft = getDraftState();
+  const hasText = !!(draft.beginning || draft.middle || draft.ending);
+  const hasBook = !!document.getElementById('storyOutput').textContent;
+  const vals = [true, !!selected.place, !!selected.problem, hasText, hasBook];
+  vals.forEach((v, i) => {
+    const el = document.getElementById('s' + (i + 1));
+    el.classList.toggle('done', v);
+    el.classList.toggle('active', !v && (i === 0 || vals.slice(0, i).every(Boolean)));
+  });
+}
+
+function buildLocalSocraticQuestions(draft) {
+  const charName = draft.character;
+  const placeName = draft.place;
+  const probName = draft.problem;
+
+  if (!draft.beginning && !draft.middle && !draft.ending) {
+    return [
+      `• ${charName} ${placeName} қандай іспен айналысып жүр екен?`,
+      `• Оқиғаның ең алғашқы сәтін қандай бір сөйлеммен бастар едің?`
+    ].join('\n');
+  }
+
+  if (draft.beginning && !draft.middle) {
+    const snippet = draft.beginning.slice(0, 65);
+    return [
+      `• «${snippet}${draft.beginning.length > 65 ? '...' : ''}» деген бастамаң қызық екен! Енді оқиғаға қандай кедергі немесе тосын жағдай кіреді (${probName})?`,
+      `• Сол сәтте ${charName} нені байқап қалды немесе қандай дыбыс естіді?`
+    ].join('\n');
+  }
+
+  if (draft.middle && !draft.ending) {
+    const snippet = draft.middle.slice(0, 65);
+    return [
+      `• Даму бөліміндегі «${snippet}${draft.middle.length > 65 ? '...' : ''}» ойыңды жақсы өрбітіпсің. Қиындықтан шығу үшін ${charName} қандай батыл қадам жасайды?`,
+      `• Соңында кейіпкердің көңіл күйі қалай өзгереді және ол қандай ой түйеді?`
+    ].join('\n');
+  }
+
+  return [
+    `• Басы, дамуы және соңы тұтас шығыпты! Енді «${charName}»-дің іс-әрекетін оқырманға нақтырақ елестету үшін қандай бір көңіл-күй немесе қимыл сөзін қосар едің?`,
+    `• Оқиғаның соңындағы ой бастапқы «${probName}» жағдайына қалай жауап береді?`
+  ].join('\n');
+}
+
+async function callGeminiSocratic(draft, fromInputBox) {
+  const cfg = loadSettings();
+  const apiKey = (cfg.apiKey || '').trim();
+  const model = cfg.model || 'gemini-2.5-flash';
+
+  if (!apiKey) {
+    return buildLocalSocraticQuestions(draft);
+  }
+
+  const userPayload = [
+    `Тапсырма: ${draft.promptTitle}`,
+    `Кейіпкер: ${draft.character}`,
+    `Орын: ${draft.place}`,
+    `Жағдай/мәселе: ${draft.problem}`,
+    `1. Оқиғаның басы (оқушы жазғаны): ${draft.beginning || '(әлі жазылмаған)'}`,
+    `2. Оқиғаның дамуы (оқушы жазғаны): ${draft.middle || '(әлі жазылмаған)'}`,
+    `3. Оқиғаның соңы (оқушы жазғаны): ${draft.ending || '(әлі жазылмаған)'}`,
+    fromInputBox && draft.extraNote ? `Оқушының сұрағы/хабарламасы: ${draft.extraNote}` : ''
+  ].filter(Boolean).join('\n');
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: STRICT_SYSTEM_PROMPT }] },
+      contents: [{ role: 'user', parts: [{ text: userPayload }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 320 }
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error('API қатесі: ' + response.status);
+  }
+
+  const data = await response.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+  return text || buildLocalSocraticQuestions(draft);
+}
+
+async function askAiCoach(fromInputBox = false) {
+  const draft = getDraftState();
+  const askBtn = document.getElementById('askAiBtn');
+  const replyBtn = document.getElementById('replyAiBtn');
+  const msgEl = document.getElementById('aiMessage');
+  const hintEl = document.getElementById('hintBox');
+
+  askBtn.disabled = true;
+  replyBtn.disabled = true;
+  msgEl.textContent = 'Жазғаныңды оқып, жеке сұрақ дайындап жатырмын...';
+
+  try {
+    const questionsText = await callGeminiSocratic(draft, fromInputBox);
+    if (fromInputBox && draft.extraNote) {
+      msgEl.textContent = `Сен «${draft.extraNote}» дедің. Шығарманы сенің орныңа жазбаймын, бірақ міне, ойлануға арналған сұрақтар:`;
+      document.getElementById('studentQuestionInput').value = '';
+    } else if (draft.beginning || draft.middle || draft.ending) {
+      msgEl.textContent = 'Жазған жолдарыңды оқыдым! Оқиғаңды одан әрі жанды ету үшін мына сұрақтарға жауап іздеп көр:';
+    } else {
+      msgEl.textContent = 'Алғашқы қадамды бірге бастайық! Мына сұрақтарға өз ойыңмен жауап бер:';
+    }
+    hintEl.textContent = questionsText;
+    currentCoachLog.push({
+      note: fromInputBox ? draft.extraNote : 'Жазғанына сұрау',
+      questions: questionsText
+    });
+  } catch (err) {
+    msgEl.textContent = 'ЖИ байланысы уақытша үзілді, сондықтан жергілікті тәлімгер сұрақтарын қойдым:';
+    const fallback = buildLocalSocraticQuestions(draft);
+    hintEl.textContent = fallback;
+    currentCoachLog.push({ note: 'Жергілікті сұрақ', questions: fallback });
+    toast('ЖИ кілтін немесе интернетті тексеріңіз.');
+  } finally {
+    askBtn.disabled = false;
+    replyBtn.disabled = false;
+  }
+}
+
+function makeStory() {
+  const b = document.getElementById('beginning').value.trim();
+  const m = document.getElementById('middle').value.trim();
+  const e = document.getElementById('ending').value.trim();
+  if (!b && !m && !e) {
+    toast('Алдымен өз ойыңмен кемінде бір бөлімді толтыр!');
+    return;
+  }
+  const authorVal = document.getElementById('author').value.trim() || document.getElementById('studentNameInput').value.trim();
+  if (authorVal && !document.getElementById('author').value.trim()) {
+    document.getElementById('author').value = authorVal;
+  }
+  const text = `Басты кейіпкер: ${character()}\nОқиға орны: ${selected.place}\nОқиғадағы жағдай: ${selected.problem}\n\n${b}\n\n${m}\n\n${e}`.replace(/\n{3,}/g, '\n\n');
+  document.getElementById('storyOutput').textContent = text;
+  document.getElementById('book').style.display = 'block';
+  document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+  updateProgress();
+  celebrate();
+  document.getElementById('aiMessage').textContent = 'Жарайсың! Сен өз оқиғаңды құрастырдың. Енді өзіңе мына сұрақты қойып көр:';
+  document.getElementById('hintBox').textContent = '• Әңгімені дауыстап оқығанда сөйлемдерің еркін әрі түсінікті естіле ме?\n• Қай бөлімге тағы бір қызықты деталь қосқың келеді?';
+}
+
+function fullStory() {
+  return (document.getElementById('storyTitle').value || 'Менің әңгімем') + '\n' +
+    (document.getElementById('author').value ? 'Автор: ' + document.getElementById('author').value + '\n\n' : '\n') +
+    document.getElementById('storyOutput').textContent;
+}
+
+function copyStory() {
+  const t = fullStory();
+  if (!document.getElementById('storyOutput').textContent) {
+    toast('Алдымен әңгімеңді жинақта!');
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(() => toast('Әңгімең көшірілді!'));
+  } else {
+    toast('Көшіру үшін мәтінді белгіле.');
+  }
+}
+
+function statusBadge(s) {
+  if (s.status === 'draft') return '<div class="status-badge draft">📝 Жоба · жіберілмеген</div>';
+  if (s.feedback || s.grade) return '<div class="status-badge reviewed">🌟 Мұғалім тексерді' + (s.grade ? ' · ' + escapeHtml(s.grade) : '') + '</div>';
+  return '<div class="status-badge sent">📨 Мұғалімге жіберілді</div>';
+}
+
+function renderStoryMeta() {
+  const s = loadStories().find(x => x.id === currentStoryId);
+  const st = document.getElementById('storyStatus');
+  const fb = document.getElementById('feedbackBox');
+  if (!s) { st.innerHTML = ''; fb.innerHTML = ''; return; }
+  st.innerHTML = statusBadge(s);
+  fb.innerHTML = (s.feedback || s.grade)
+    ? `<div class="feedback-box"><strong>👩‍🏫 Мұғалімнің пікірі${s.grade ? ' · ' + escapeHtml(s.grade) : ''}</strong><p>${escapeHtml(s.feedback || '')}</p></div>`
+    : '';
+}
+
+function persistStory(status) {
+  const text = document.getElementById('storyOutput').textContent;
+  if (!text) { toast('Алдымен әңгімеңді жинақта!'); return false; }
+  const draft = getDraftState();
+  const author = document.getElementById('author').value.trim() || document.getElementById('studentNameInput').value.trim();
+  if (status === 'submitted' && !author) {
+    toast('Мұғалімге жіберу үшін аты-жөніңді жаз.');
+    return false;
+  }
+  const arr = loadStories();
+  const idx = arr.findIndex(x => x.id === currentStoryId);
+  const old = idx >= 0 ? arr[idx] : {};
+  const rec = {
+    ...old,
+    id: old.id || 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    title: document.getElementById('storyTitle').value.trim() || 'Менің әңгімем',
+    author: author || draft.studentName,
+    promptTitle: draft.promptTitle,
+    character: draft.character,
+    place: draft.place,
+    problem: draft.problem,
+    beginning: draft.beginning,
+    middle: draft.middle,
+    ending: draft.ending,
+    text,
+    coachLog: [...currentCoachLog],
+    date: old.date || new Date().toLocaleDateString('kk-KZ'),
+    status,
+    updatedAt: Date.now()
+  };
+  if (status === 'submitted') rec.submittedAt = new Date().toLocaleString('kk-KZ');
+  if (idx >= 0) arr[idx] = rec; else arr.unshift(rec);
+  currentStoryId = rec.id;
+  saveStoriesArray(arr);
+  renderStudentSavedList();
+  renderStoryMeta();
+  return true;
+}
+
+function saveStory() {
+  if (persistStory('draft')) toast('Жоба сақталды. Дайын болғанда «Мұғалімге жіберу» батырмасын бас!');
+}
+
+function submitStory() {
+  if (persistStory('submitted')) {
+    toast(getSyncConfig().enabled ? 'Әңгімеңіз ортақ базаға жіберілді! 🎉' : 'Әңгімең мұғалімге жіберілді! 🎉');
+    celebrate();
+  }
+}
+
+function newStory() {
+  ['beginning', 'middle', 'ending', 'storyTitle', 'author'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('storyOutput').textContent = '';
+  document.getElementById('book').style.display = 'none';
+  currentStoryId = null;
+  currentCoachLog = [];
+  renderStoryMeta();
+  updateProgress();
+  document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+  toast('Жаңа әңгіме бастадық!');
+}
+
+function saveReview(id) {
+  if (!requireTeacher()) return;
+  const arr = loadStories();
+  const item = arr.find(x => x.id === id);
+  if (!item) return;
+  item.grade = document.getElementById('grade_' + id).value;
+  item.feedback = document.getElementById('fb_' + id).value.trim();
+  item.reviewedAt = new Date().toLocaleString('kk-KZ');
+  item.updatedAt = Date.now();
+  saveStoriesArray(arr);
+  renderTeacherView();
+  toast('Баға мен пікір сақталды.');
+}
+
+function csvCell(v) {
+  let t = String(v == null ? '' : v);
+  if (/^[=+\-@]/.test(t)) t = "'" + t;
+  return '"' + t.replace(/"/g, '""') + '"';
+}
+
+function exportCsv() {
+  if (!requireTeacher()) return;
+  const stories = loadStories().filter(x => x.status !== 'draft');
+  if (!stories.length) { toast('Жүктейтін жіберілген жұмыс жоқ.'); return; }
+  const head = ['Оқушы', 'Тапсырма', 'Тақырып', 'Кейіпкер', 'Орын', 'Сөз саны', 'Күні', 'Баға', 'Пікір', 'Әңгіме'];
+  const rows = stories.map(x => {
+    const body = [x.beginning, x.middle, x.ending].filter(Boolean).join(' ') || x.text || '';
+    const words = body.trim().split(/\s+/).filter(Boolean).length;
+    return [x.author, x.promptTitle, x.title, x.character, x.place, words, x.submittedAt || x.date, x.grade || '', x.feedback || '', body];
+  });
+  const csv = '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'oqushy_natijeleri.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('CSV файлы жүктелді.');
+}
+
+function loadStoryIntoEditor(id) {
+  const item = loadStories().find(s => s.id === id);
+  if (!item) return;
+  currentStoryId = item.id;
+  currentCoachLog = item.coachLog ? [...item.coachLog] : [];
+  document.getElementById('storyTitle').value = item.title || '';
+  document.getElementById('author').value = item.author || '';
+  if (item.author) document.getElementById('studentNameInput').value = item.author;
+  document.getElementById('beginning').value = item.beginning || '';
+  document.getElementById('middle').value = item.middle || '';
+  document.getElementById('ending').value = item.ending || '';
+  document.getElementById('storyOutput').textContent = item.text || '';
+  document.getElementById('book').style.display = 'block';
+  updateProgress();
+  document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+  renderStoryMeta();
+  toast('Сақталған әңгіме ашылды.');
+}
+
+function renderStudentSavedList() {
+  const listEl = document.getElementById('studentSavedList');
+  const stories = loadStories();
+  if (!stories.length) {
+    listEl.innerHTML = '<p class="small">Әзірге сақталған әңгіме жоқ. Оқиға жазып, сақта немесе мұғалімге жібер.</p>';
+    return;
+  }
+  listEl.innerHTML = stories.slice(0, 8).map(s => `
+    <div class="saved-item">
+      <div>
+        <strong>${escapeHtml(s.title)}</strong>
+        <span>${escapeHtml(s.author)} · ${escapeHtml(s.date)}</span>
+        ${statusBadge(s)}
+      </div>
+      <button class="secondary" style="padding:7px 11px;font-size:12px" onclick="loadStoryIntoEditor('${s.id}')">Ашу</button>
+    </div>
+  `).join('');
+}
+
+function renderTeacherView() {
+  const stories = loadStories().filter(x => x.status !== 'draft');
+  const prompts = loadPrompts();
+  const totalWords = stories.reduce((acc, s) => {
+    const body = [s.beginning, s.middle, s.ending].filter(Boolean).join(' ') || s.text || '';
+    const words = body.trim().split(/\s+/).filter(Boolean);
+    return acc + words.length;
+  }, 0);
+
+  document.getElementById('statTotalStories').textContent = stories.length;
+  document.getElementById('statTotalWords').textContent = totalWords;
+  document.getElementById('statTotalPrompts').textContent = prompts.length;
+
+  const container = document.getElementById('teacherSubmissionsList');
+  if (!stories.length) {
+    container.innerHTML = '<div class="submission-card"><p class="small" style="margin:0">Әзірге жіберілген оқушы жұмысы жоқ. «Жаңарту» батырмасын басуға, «Үлгі жұмыс қосу» батырмасын басуға немесе оқушы рөлінде әңгіме жіберуге болады.</p></div>';
+    return;
+  }
+
+  container.innerHTML = stories.map(s => {
+    const logHtml = (s.coachLog && s.coachLog.length)
+      ? `<div class="qa-log"><strong>ЖИ сұрақтары:</strong><br>${s.coachLog.map(l => escapeHtml(l.questions)).join('<br>')}</div>`
+      : '';
+    const reviewHtml = `
+      <div class="review-box no-print">
+        <strong>👩‍🏫 Баға мен пікір</strong>
+        <select class="field" id="grade_${s.id}">
+          <option value="">— Бағасыз —</option>
+          ${GRADES.map(g => `<option value="${escapeHtml(g)}"${s.grade === g ? ' selected' : ''}>${escapeHtml(g)}</option>`).join('')}
+        </select>
+        <textarea class="field" id="fb_${s.id}" placeholder="Оқушыға жылы пікір жазыңыз...">${escapeHtml(s.feedback || '')}</textarea>
+        <button class="secondary" onclick="saveReview('${s.id}')">Пікірді сақтау</button>
+      </div>`;
+    return `
+      <div class="submission-card">
+        <div class="submission-top">
+          <div>
+            <strong>${escapeHtml(s.title)}</strong> — <span class="small">${escapeHtml(s.author)} (${escapeHtml(s.submittedAt || s.date)})</span>
+          </div>
+          <span class="pill-badge">${escapeHtml(s.character)} · ${escapeHtml(s.place)}</span>
+        </div>
+        <p class="small" style="margin:0 0 8px"><strong>Тапсырма:</strong> ${escapeHtml(s.promptTitle || 'Еркін оқиға')}</p>
+        <div class="output" style="min-height:auto;padding:12px;font-size:14px">${escapeHtml(s.text)}</div>
+        ${logHtml}
+        ${reviewHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function seedDemoData() {
+  if (!requireTeacher()) return;
+  const arr = loadStories();
+  const now = Date.now();
+  arr.unshift({
+    id: 'st_demo_' + now,
+    status: 'submitted',
+    submittedAt: new Date().toLocaleString('kk-KZ'),
+    title: 'Сиқырлы ормандағы кілт',
+    author: 'Айзере Қ.',
+    promptTitle: 'Еркін шығармашылық оқиға',
+    character: 'Ақылды түлкі',
+    place: 'сиқырлы орманда',
+    problem: 'сиқырлы кілтін жоғалтып алды',
+    beginning: 'Бір күні ақылды түлкі сиқырлы орманда серуендеп жүрді.',
+    middle: 'Кенеттен ол өзінің алтын кілтін таба алмай қалды. Ол бұталардың түбін мұқият қарап шықты.',
+    ending: 'Ақырында кілтті үлкен еменнің жанынан тауып, қуаныштан секіріп кетті.',
+    text: 'Басты кейіпкер: Ақылды түлкі\nОқиға орны: сиқырлы орманда\nОқиғадағы жағдай: сиқырлы кілтін жоғалтып алды\n\nБір күні ақылды түлкі сиқырлы орманда серуендеп жүрді.\n\nКенеттен ол өзінің алтын кілтін таба алмай қалды. Ол бұталардың түбін мұқият қарап шықты.\n\nАқырында кілтті үлкен еменнің жанынан тауып, қуаныштан секіріп кетті.',
+    coachLog: [{ note: 'Бастамаға сұрақ', questions: '• Кілт қай жерден түсіп кетті деп ойлайсың?\n• Түлкіге іздеуге кім немесе қандай белгі көмектесті?' }],
+    date: new Date().toLocaleDateString('kk-KZ'),
+    updatedAt: now
+  });
+  saveStoriesArray(arr);
+  renderTeacherView();
+  toast('Үлгі оқушы жұмысы қосылды.');
+}
+
+async function clearAllStories() {
+  if (!requireTeacher()) return;
+  if (!confirm('Барлық сақталған жұмыс өшеді. Сенімдісіз бе?')) return;
+  localStorage.removeItem(STORIES_KEY);
+  if (getSyncConfig().enabled) {
+    try { await cloudPut('stories', []); } catch {}
+  }
+  currentStoryId = null;
+  renderStoryMeta();
+  renderTeacherView();
+  renderStudentSavedList();
+  toast('Сақталған жұмыстар тазаланды.');
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function celebrate() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const icons = ['⭐', '✨', '🎉', '🌟', '💜', '🎈'];
+  for (let i = 0; i < 34; i++) {
+    const el = document.createElement('span');
+    el.textContent = icons[i % icons.length];
+    el.style.cssText = 'position:fixed;left:50%;bottom:20%;pointer-events:none;z-index:60;font-size:' + (20 + Math.random() * 20) + 'px';
+    document.body.appendChild(el);
+    const dx = (Math.random() - 0.5) * window.innerWidth * 0.9;
+    const dy = -(150 + Math.random() * 380);
+    el.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${dx * 1.1}px,${dy + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+    ], { duration: 1400 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => el.remove();
+  }
+}
+
+function toast(t) {
+  const el = document.getElementById('toast');
+  el.textContent = t;
+  el.style.display = 'block';
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+['beginning', 'middle', 'ending', 'customCharacter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateProgress);
+});
+
+renderPromptSelect();
+renderStudentSavedList();
+updateModeBadge();
+updateProgress();
+if (getSyncConfig().enabled) {
+  syncFromCloud(false);
+}
+</script>
+</body>
+</html>
